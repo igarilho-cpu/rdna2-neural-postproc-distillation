@@ -1,0 +1,422 @@
+{
+  "schema": "rdna2_neural_postproc_benchmarks_v1",
+  "target_platform": {
+    "gpu": "AMD Radeon RX 6650 XT (8 GB GDDR6, RDNA 2 / gfx1032, 32 CUs, no dedicated Tensor/WMMA matrix cores)",
+    "rendering_pipeline": "1080p HDR deferred rendering pipeline (RGB + Depth + Motion Vectors, 1920x1072 active frame)",
+    "training_cloud_gpu": "NVIDIA A100-SXM4-40GB (offline distillation & evaluation)",
+    "vram_budget_cap_mib": 250.0
+  },
+  "dataset_split": {
+    "frames_per_scene": 32,
+    "total_frames": 192,
+    "train_scenes": [
+      "scene_01_daylight_vehicle",
+      "scene_02_daylight_character",
+      "scene_06_closeup_skin",
+      "scene_08_sky_signage"
+    ],
+    "holdout_scenes": [
+      "scene_05_high_contrast_shadow",
+      "scene_07_high_velocity_motion"
+    ],
+    "lighting_note": "All 6 captured sequences are daylight scenes; real low-light night captures were intentionally omitted rather than mislabeled."
+  },
+  "teacher_models": {
+    "teacher_a": "black-forest-labs/FLUX.2-klein-4B",
+    "teacher_b": "SG161222/RealVisXL_V5.0 + diffusers/controlnet-depth-sdxl-1.0",
+    "prompt_token_budget_clip": 72,
+    "actual_prompt_tokens": {
+      "min": 39,
+      "max": 41,
+      "limit": 77
+    },
+    "pilot_character_arcface_hybrid": {
+      "scene": "scene_02_daylight_character",
+      "arcface_min": 0.9423,
+      "arcface_mean": 0.9585,
+      "warped_l1_ratio": 1.0492
+    },
+    "phase1a_run2_reference": {
+      "scene_01_daylight_vehicle": {
+        "lut_cas_warped_l1_ratio": 1.3353,
+        "teacher_a_warped_l1_ratio": 1.2976,
+        "teacher_b_warped_l1_ratio": 1.1072
+      },
+      "scene_02_daylight_character": {
+        "lut_cas_warped_l1_ratio": 1.4033,
+        "teacher_a_arcface_mean": 0.9458,
+        "teacher_b_arcface_mean": 0.9374
+      }
+    }
+  },
+  "student_architecture_audit": {
+    "s4_passive": {
+      "variant": "s4_passive",
+      "params": 1385995,
+      "weights_fp16_mib": 2.64,
+      "weights_int8_mib": 1.32,
+      "gmacs_1080p": 10.85,
+      "est_runtime_vram_hlsl_int8_mib": 61.89,
+      "vram_budget_cap_mib": 250.0,
+      "vram_under_budget": true,
+      "onnx_size_mib": 5.31,
+      "onnx_max_abs_err": 6e-06,
+      "onnx_valid_under_1e3": true,
+      "rollout_64f_drift_pct": 0.77,
+      "optimizer_steps": 2400
+    },
+    "s4_refiner_halfres": {
+      "variant": "s4_refiner_halfres",
+      "params": 1394515,
+      "weights_fp16_mib": 2.66,
+      "weights_int8_mib": 1.33,
+      "gmacs_1080p": 15.33,
+      "est_runtime_vram_hlsl_int8_mib": 85.13,
+      "vram_budget_cap_mib": 250.0,
+      "vram_under_budget": true,
+      "onnx_size_mib": 5.34,
+      "onnx_max_abs_err": 3e-06,
+      "onnx_valid_under_1e3": true,
+      "rollout_64f_drift_pct": 0.59,
+      "optimizer_steps": 2400
+    }
+  },
+  "student_gap_closed_summary_pct": {
+    "s4_passive": {
+      "train_mean": 0.1,
+      "holdout_mean": 0.31
+    },
+    "s4_refiner_halfres": {
+      "train_mean": 0.05,
+      "holdout_mean": -0.23
+    },
+    "target_gate_pct": 40.0
+  },
+  "training_curves": {
+    "s4_passive": [
+      {
+        "epoch": 10,
+        "total_epochs": 60,
+        "step": 400,
+        "lr": 0.000582,
+        "w_temp": 0.0,
+        "loss": 0.06106,
+        "holdout_gap_closed_pct": 0.04,
+        "mean_abs_delta": 0.00137
+      },
+      {
+        "epoch": 20,
+        "total_epochs": 60,
+        "step": 800,
+        "lr": 0.000487,
+        "w_temp": 0.0,
+        "loss": 0.05894,
+        "holdout_gap_closed_pct": 0.02,
+        "mean_abs_delta": 0.00091
+      },
+      {
+        "epoch": 30,
+        "total_epochs": 60,
+        "step": 1200,
+        "lr": 0.000336,
+        "w_temp": 0.046,
+        "loss": 0.05039,
+        "holdout_gap_closed_pct": 0.06,
+        "mean_abs_delta": 0.00265
+      },
+      {
+        "epoch": 40,
+        "total_epochs": 60,
+        "step": 1600,
+        "lr": 0.000176,
+        "w_temp": 0.097,
+        "loss": 0.05572,
+        "holdout_gap_closed_pct": -0.18,
+        "mean_abs_delta": 0.00164
+      },
+      {
+        "epoch": 50,
+        "total_epochs": 60,
+        "step": 2000,
+        "lr": 5.5e-05,
+        "w_temp": 0.149,
+        "loss": 0.06013,
+        "holdout_gap_closed_pct": 0.21,
+        "mean_abs_delta": 0.00806
+      },
+      {
+        "epoch": 60,
+        "total_epochs": 60,
+        "step": 2400,
+        "lr": 1e-05,
+        "w_temp": 0.2,
+        "loss": 0.06025,
+        "holdout_gap_closed_pct": 0.13,
+        "mean_abs_delta": 0.00743
+      }
+    ],
+    "s4_refiner_halfres": [
+      {
+        "epoch": 10,
+        "total_epochs": 60,
+        "step": 400,
+        "lr": 0.000582,
+        "w_temp": 0.0,
+        "loss": 0.06086,
+        "holdout_gap_closed_pct": 0.01,
+        "mean_abs_delta": 0.0012
+      },
+      {
+        "epoch": 20,
+        "total_epochs": 60,
+        "step": 800,
+        "lr": 0.000487,
+        "w_temp": 0.0,
+        "loss": 0.05601,
+        "holdout_gap_closed_pct": -0.25,
+        "mean_abs_delta": 0.00487
+      },
+      {
+        "epoch": 30,
+        "total_epochs": 60,
+        "step": 1200,
+        "lr": 0.000336,
+        "w_temp": 0.046,
+        "loss": 0.04899,
+        "holdout_gap_closed_pct": 0.43,
+        "mean_abs_delta": 0.007
+      },
+      {
+        "epoch": 40,
+        "total_epochs": 60,
+        "step": 1600,
+        "lr": 0.000176,
+        "w_temp": 0.097,
+        "loss": 0.05476,
+        "holdout_gap_closed_pct": 0.36,
+        "mean_abs_delta": 0.00794
+      },
+      {
+        "epoch": 50,
+        "total_epochs": 60,
+        "step": 2000,
+        "lr": 5.5e-05,
+        "w_temp": 0.149,
+        "loss": 0.0616,
+        "holdout_gap_closed_pct": 0.67,
+        "mean_abs_delta": 0.00922
+      },
+      {
+        "epoch": 60,
+        "total_epochs": 60,
+        "step": 2400,
+        "lr": 1e-05,
+        "w_temp": 0.2,
+        "loss": 0.06333,
+        "holdout_gap_closed_pct": 0.77,
+        "mean_abs_delta": 0.0099
+      }
+    ]
+  },
+  "scenes": {
+    "scene_01_daylight_vehicle": {
+      "split": "TRAIN",
+      "hybrid_teacher": {
+        "lpips_vs_orig": 0.0931,
+        "lpips_vs_hybrid": 0.0,
+        "gap_closed_pct": 100.0,
+        "mean_abs_delta": 0.03931,
+        "edge_ratio": 0.726,
+        "warped_l1_ratio": 1.0864,
+        "arcface_min": null,
+        "arcface_mean": null
+      },
+      "student_s4_passive": {
+        "lpips_vs_orig": 0.001,
+        "lpips_vs_hybrid": 0.0925,
+        "gap_closed_pct": 0.61,
+        "mean_abs_delta": 0.00866,
+        "edge_ratio": 0.9999,
+        "warped_l1_ratio": 1.0122,
+        "arcface_min": null,
+        "arcface_mean": null
+      },
+      "student_s4_refiner_halfres": {
+        "lpips_vs_orig": 0.002,
+        "lpips_vs_hybrid": 0.0925,
+        "gap_closed_pct": 0.6,
+        "mean_abs_delta": 0.00818,
+        "edge_ratio": 0.9847,
+        "warped_l1_ratio": 0.9865,
+        "arcface_min": null,
+        "arcface_mean": null
+      }
+    },
+    "scene_02_daylight_character": {
+      "split": "TRAIN",
+      "hybrid_teacher": {
+        "lpips_vs_orig": 0.1031,
+        "lpips_vs_hybrid": 0.0,
+        "gap_closed_pct": 100.0,
+        "mean_abs_delta": 0.0367,
+        "edge_ratio": 0.7069,
+        "warped_l1_ratio": 1.0497,
+        "arcface_min": 0.9423,
+        "arcface_mean": 0.9585
+      },
+      "student_s4_passive": {
+        "lpips_vs_orig": 0.001,
+        "lpips_vs_hybrid": 0.1029,
+        "gap_closed_pct": 0.19,
+        "mean_abs_delta": 0.0086,
+        "edge_ratio": 1.0001,
+        "warped_l1_ratio": 1.0013,
+        "arcface_min": null,
+        "arcface_mean": null
+      },
+      "student_s4_refiner_halfres": {
+        "lpips_vs_orig": 0.0021,
+        "lpips_vs_hybrid": 0.1028,
+        "gap_closed_pct": 0.35,
+        "mean_abs_delta": 0.00846,
+        "edge_ratio": 0.9868,
+        "warped_l1_ratio": 0.9892,
+        "arcface_min": null,
+        "arcface_mean": null
+      }
+    },
+    "scene_05_high_contrast_shadow": {
+      "split": "HOLDOUT",
+      "hybrid_teacher": {
+        "lpips_vs_orig": 0.1212,
+        "lpips_vs_hybrid": 0.0,
+        "gap_closed_pct": 100.0,
+        "mean_abs_delta": 0.04071,
+        "edge_ratio": 0.7251,
+        "warped_l1_ratio": 1.0204,
+        "arcface_min": 0.7955,
+        "arcface_mean": 0.8743
+      },
+      "student_s4_passive": {
+        "lpips_vs_orig": 0.0005,
+        "lpips_vs_hybrid": 0.1212,
+        "gap_closed_pct": -0.03,
+        "mean_abs_delta": 0.00656,
+        "edge_ratio": 1.0,
+        "warped_l1_ratio": 1.0043,
+        "arcface_min": null,
+        "arcface_mean": null
+      },
+      "student_s4_refiner_halfres": {
+        "lpips_vs_orig": 0.0026,
+        "lpips_vs_hybrid": 0.1217,
+        "gap_closed_pct": -0.42,
+        "mean_abs_delta": 0.0099,
+        "edge_ratio": 0.9871,
+        "warped_l1_ratio": 0.9885,
+        "arcface_min": null,
+        "arcface_mean": null
+      }
+    },
+    "scene_06_closeup_skin": {
+      "split": "TRAIN",
+      "hybrid_teacher": {
+        "lpips_vs_orig": 0.1476,
+        "lpips_vs_hybrid": 0.0,
+        "gap_closed_pct": 100.0,
+        "mean_abs_delta": 0.05899,
+        "edge_ratio": 0.7138,
+        "warped_l1_ratio": 1.0337,
+        "arcface_min": 0.458,
+        "arcface_mean": 0.8522
+      },
+      "student_s4_passive": {
+        "lpips_vs_orig": 0.0028,
+        "lpips_vs_hybrid": 0.1484,
+        "gap_closed_pct": -0.57,
+        "mean_abs_delta": 0.0338,
+        "edge_ratio": 1.0002,
+        "warped_l1_ratio": 1.0055,
+        "arcface_min": null,
+        "arcface_mean": null
+      },
+      "student_s4_refiner_halfres": {
+        "lpips_vs_orig": 0.0022,
+        "lpips_vs_hybrid": 0.1479,
+        "gap_closed_pct": -0.19,
+        "mean_abs_delta": 0.00945,
+        "edge_ratio": 0.9869,
+        "warped_l1_ratio": 0.994,
+        "arcface_min": null,
+        "arcface_mean": null
+      }
+    },
+    "scene_07_high_velocity_motion": {
+      "split": "HOLDOUT",
+      "hybrid_teacher": {
+        "lpips_vs_orig": 0.1115,
+        "lpips_vs_hybrid": 0.0,
+        "gap_closed_pct": 100.0,
+        "mean_abs_delta": 0.04596,
+        "edge_ratio": 0.7516,
+        "warped_l1_ratio": 1.0483,
+        "arcface_min": null,
+        "arcface_mean": null
+      },
+      "student_s4_passive": {
+        "lpips_vs_orig": 0.0006,
+        "lpips_vs_hybrid": 0.1108,
+        "gap_closed_pct": 0.65,
+        "mean_abs_delta": 0.00776,
+        "edge_ratio": 0.9998,
+        "warped_l1_ratio": 1.0011,
+        "arcface_min": null,
+        "arcface_mean": null
+      },
+      "student_s4_refiner_halfres": {
+        "lpips_vs_orig": 0.0027,
+        "lpips_vs_hybrid": 0.1115,
+        "gap_closed_pct": -0.04,
+        "mean_abs_delta": 0.00982,
+        "edge_ratio": 0.9833,
+        "warped_l1_ratio": 0.9877,
+        "arcface_min": null,
+        "arcface_mean": null
+      }
+    },
+    "scene_08_sky_signage": {
+      "split": "TRAIN",
+      "hybrid_teacher": {
+        "lpips_vs_orig": 0.0823,
+        "lpips_vs_hybrid": 0.0,
+        "gap_closed_pct": 100.0,
+        "mean_abs_delta": 0.03795,
+        "edge_ratio": 0.7754,
+        "warped_l1_ratio": 1.0969,
+        "arcface_min": 0.981,
+        "arcface_mean": 0.9824
+      },
+      "student_s4_passive": {
+        "lpips_vs_orig": 0.0007,
+        "lpips_vs_hybrid": 0.0822,
+        "gap_closed_pct": 0.15,
+        "mean_abs_delta": 0.00769,
+        "edge_ratio": 1.0,
+        "warped_l1_ratio": 1.0071,
+        "arcface_min": null,
+        "arcface_mean": null
+      },
+      "student_s4_refiner_halfres": {
+        "lpips_vs_orig": 0.0018,
+        "lpips_vs_hybrid": 0.0827,
+        "gap_closed_pct": -0.56,
+        "mean_abs_delta": 0.00897,
+        "edge_ratio": 0.9854,
+        "warped_l1_ratio": 0.9915,
+        "arcface_min": null,
+        "arcface_mean": null
+      }
+    }
+  },
+  "post_mortem_verdict": "STOP_AND_ARCHIVE: Teacher pipeline and ONNX/FP16 export validated cleanly, while student distillation plateaued near identity (delta ~= 0). Full-pipeline Phase 2 shader integration was intentionally cancelled on RDNA 2 without Tensor Cores."
+}

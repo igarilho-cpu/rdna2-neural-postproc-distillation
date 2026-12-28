@@ -1,0 +1,834 @@
+{
+  "schema": "neural_postproc_weights_fp16_manifest_v1",
+  "variant": "s4_refiner_halfres",
+  "note": "Layer metadata and byte offsets only; binary weight blobs are intentionally excluded from this repository.",
+  "total_bytes": 2789040,
+  "total_mib": 2.66,
+  "tensor_count": 72,
+  "tensors": [
+    {
+      "name": "in_stem.weight",
+      "dtype": "fp16",
+      "shape": [
+        32,
+        7,
+        3,
+        3
+      ],
+      "offset": 0,
+      "nbytes": 4032,
+      "scale_absmax": 0.161743
+    },
+    {
+      "name": "in_stem.bias",
+      "dtype": "fp16",
+      "shape": [
+        32
+      ],
+      "offset": 4032,
+      "nbytes": 64,
+      "scale_absmax": 0.146118
+    },
+    {
+      "name": "h_gate_conv.weight",
+      "dtype": "fp16",
+      "shape": [
+        16,
+        48,
+        1,
+        1
+      ],
+      "offset": 4096,
+      "nbytes": 1536,
+      "scale_absmax": 0.16748
+    },
+    {
+      "name": "h_gate_conv.bias",
+      "dtype": "fp16",
+      "shape": [
+        16
+      ],
+      "offset": 5632,
+      "nbytes": 32,
+      "scale_absmax": 0.133789
+    },
+    {
+      "name": "fuse_in.weight",
+      "dtype": "fp16",
+      "shape": [
+        32,
+        48,
+        1,
+        1
+      ],
+      "offset": 5664,
+      "nbytes": 3072,
+      "scale_absmax": 0.178101
+    },
+    {
+      "name": "fuse_in.bias",
+      "dtype": "fp16",
+      "shape": [
+        32
+      ],
+      "offset": 8736,
+      "nbytes": 64,
+      "scale_absmax": 0.141968
+    },
+    {
+      "name": "enc1.conv1.weight",
+      "dtype": "fp16",
+      "shape": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "offset": 8800,
+      "nbytes": 18432,
+      "scale_absmax": 0.101807
+    },
+    {
+      "name": "enc1.conv1.bias",
+      "dtype": "fp16",
+      "shape": [
+        32
+      ],
+      "offset": 27232,
+      "nbytes": 64,
+      "scale_absmax": 0.05365
+    },
+    {
+      "name": "enc1.conv2.weight",
+      "dtype": "fp16",
+      "shape": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "offset": 27296,
+      "nbytes": 18432,
+      "scale_absmax": 0.09259
+    },
+    {
+      "name": "enc1.conv2.bias",
+      "dtype": "fp16",
+      "shape": [
+        32
+      ],
+      "offset": 45728,
+      "nbytes": 64,
+      "scale_absmax": 0.050018
+    },
+    {
+      "name": "down2.weight",
+      "dtype": "fp16",
+      "shape": [
+        64,
+        32,
+        3,
+        3
+      ],
+      "offset": 45792,
+      "nbytes": 36864,
+      "scale_absmax": 0.09906
+    },
+    {
+      "name": "down2.bias",
+      "dtype": "fp16",
+      "shape": [
+        64
+      ],
+      "offset": 82656,
+      "nbytes": 128,
+      "scale_absmax": 0.070618
+    },
+    {
+      "name": "enc2.conv1.weight",
+      "dtype": "fp16",
+      "shape": [
+        64,
+        64,
+        3,
+        3
+      ],
+      "offset": 82784,
+      "nbytes": 73728,
+      "scale_absmax": 0.07135
+    },
+    {
+      "name": "enc2.conv1.bias",
+      "dtype": "fp16",
+      "shape": [
+        64
+      ],
+      "offset": 156512,
+      "nbytes": 128,
+      "scale_absmax": 0.049377
+    },
+    {
+      "name": "enc2.conv2.weight",
+      "dtype": "fp16",
+      "shape": [
+        64,
+        64,
+        3,
+        3
+      ],
+      "offset": 156640,
+      "nbytes": 73728,
+      "scale_absmax": 0.076233
+    },
+    {
+      "name": "enc2.conv2.bias",
+      "dtype": "fp16",
+      "shape": [
+        64
+      ],
+      "offset": 230368,
+      "nbytes": 128,
+      "scale_absmax": 0.048309
+    },
+    {
+      "name": "mlp2.0.weight",
+      "dtype": "fp16",
+      "shape": [
+        128,
+        64,
+        1,
+        1
+      ],
+      "offset": 230496,
+      "nbytes": 16384,
+      "scale_absmax": 0.166138
+    },
+    {
+      "name": "mlp2.0.bias",
+      "dtype": "fp16",
+      "shape": [
+        128
+      ],
+      "offset": 246880,
+      "nbytes": 256,
+      "scale_absmax": 0.133423
+    },
+    {
+      "name": "mlp2.2.weight",
+      "dtype": "fp16",
+      "shape": [
+        64,
+        128,
+        1,
+        1
+      ],
+      "offset": 247136,
+      "nbytes": 16384,
+      "scale_absmax": 0.133667
+    },
+    {
+      "name": "mlp2.2.bias",
+      "dtype": "fp16",
+      "shape": [
+        64
+      ],
+      "offset": 263520,
+      "nbytes": 128,
+      "scale_absmax": 0.092102
+    },
+    {
+      "name": "down3.weight",
+      "dtype": "fp16",
+      "shape": [
+        96,
+        64,
+        3,
+        3
+      ],
+      "offset": 263648,
+      "nbytes": 110592,
+      "scale_absmax": 0.079285
+    },
+    {
+      "name": "down3.bias",
+      "dtype": "fp16",
+      "shape": [
+        96
+      ],
+      "offset": 374240,
+      "nbytes": 192,
+      "scale_absmax": 0.059357
+    },
+    {
+      "name": "enc3.conv1.weight",
+      "dtype": "fp16",
+      "shape": [
+        96,
+        96,
+        3,
+        3
+      ],
+      "offset": 374432,
+      "nbytes": 165888,
+      "scale_absmax": 0.058441
+    },
+    {
+      "name": "enc3.conv1.bias",
+      "dtype": "fp16",
+      "shape": [
+        96
+      ],
+      "offset": 540320,
+      "nbytes": 192,
+      "scale_absmax": 0.035919
+    },
+    {
+      "name": "enc3.conv2.weight",
+      "dtype": "fp16",
+      "shape": [
+        96,
+        96,
+        3,
+        3
+      ],
+      "offset": 540512,
+      "nbytes": 165888,
+      "scale_absmax": 0.067078
+    },
+    {
+      "name": "enc3.conv2.bias",
+      "dtype": "fp16",
+      "shape": [
+        96
+      ],
+      "offset": 706400,
+      "nbytes": 192,
+      "scale_absmax": 0.0448
+    },
+    {
+      "name": "mlp3.0.weight",
+      "dtype": "fp16",
+      "shape": [
+        192,
+        96,
+        1,
+        1
+      ],
+      "offset": 706592,
+      "nbytes": 36864,
+      "scale_absmax": 0.136475
+    },
+    {
+      "name": "mlp3.0.bias",
+      "dtype": "fp16",
+      "shape": [
+        192
+      ],
+      "offset": 743456,
+      "nbytes": 384,
+      "scale_absmax": 0.100281
+    },
+    {
+      "name": "mlp3.2.weight",
+      "dtype": "fp16",
+      "shape": [
+        96,
+        192,
+        1,
+        1
+      ],
+      "offset": 743840,
+      "nbytes": 36864,
+      "scale_absmax": 0.110657
+    },
+    {
+      "name": "mlp3.2.bias",
+      "dtype": "fp16",
+      "shape": [
+        96
+      ],
+      "offset": 780704,
+      "nbytes": 192,
+      "scale_absmax": 0.078491
+    },
+    {
+      "name": "down4.weight",
+      "dtype": "fp16",
+      "shape": [
+        160,
+        96,
+        3,
+        3
+      ],
+      "offset": 780896,
+      "nbytes": 276480,
+      "scale_absmax": 0.103271
+    },
+    {
+      "name": "down4.bias",
+      "dtype": "fp16",
+      "shape": [
+        160
+      ],
+      "offset": 1057376,
+      "nbytes": 320,
+      "scale_absmax": 0.082031
+    },
+    {
+      "name": "enc4.conv1.weight",
+      "dtype": "fp16",
+      "shape": [
+        160,
+        160,
+        3,
+        3
+      ],
+      "offset": 1057696,
+      "nbytes": 460800,
+      "scale_absmax": 0.071594
+    },
+    {
+      "name": "enc4.conv1.bias",
+      "dtype": "fp16",
+      "shape": [
+        160
+      ],
+      "offset": 1518496,
+      "nbytes": 320,
+      "scale_absmax": 0.03656
+    },
+    {
+      "name": "enc4.conv2.weight",
+      "dtype": "fp16",
+      "shape": [
+        160,
+        160,
+        3,
+        3
+      ],
+      "offset": 1518816,
+      "nbytes": 460800,
+      "scale_absmax": 0.07959
+    },
+    {
+      "name": "enc4.conv2.bias",
+      "dtype": "fp16",
+      "shape": [
+        160
+      ],
+      "offset": 1979616,
+      "nbytes": 320,
+      "scale_absmax": 0.062378
+    },
+    {
+      "name": "mlp4.0.weight",
+      "dtype": "fp16",
+      "shape": [
+        256,
+        160,
+        1,
+        1
+      ],
+      "offset": 1979936,
+      "nbytes": 81920,
+      "scale_absmax": 0.128052
+    },
+    {
+      "name": "mlp4.0.bias",
+      "dtype": "fp16",
+      "shape": [
+        256
+      ],
+      "offset": 2061856,
+      "nbytes": 512,
+      "scale_absmax": 0.109619
+    },
+    {
+      "name": "mlp4.2.weight",
+      "dtype": "fp16",
+      "shape": [
+        160,
+        256,
+        1,
+        1
+      ],
+      "offset": 2062368,
+      "nbytes": 81920,
+      "scale_absmax": 0.12207
+    },
+    {
+      "name": "mlp4.2.bias",
+      "dtype": "fp16",
+      "shape": [
+        160
+      ],
+      "offset": 2144288,
+      "nbytes": 320,
+      "scale_absmax": 0.083496
+    },
+    {
+      "name": "se4.fc1.weight",
+      "dtype": "fp16",
+      "shape": [
+        48,
+        160
+      ],
+      "offset": 2144608,
+      "nbytes": 15360,
+      "scale_absmax": 0.128174
+    },
+    {
+      "name": "se4.fc1.bias",
+      "dtype": "fp16",
+      "shape": [
+        48
+      ],
+      "offset": 2159968,
+      "nbytes": 96,
+      "scale_absmax": 0.092529
+    },
+    {
+      "name": "se4.fc2.weight",
+      "dtype": "fp16",
+      "shape": [
+        160,
+        48
+      ],
+      "offset": 2160064,
+      "nbytes": 15360,
+      "scale_absmax": 0.20874
+    },
+    {
+      "name": "se4.fc2.bias",
+      "dtype": "fp16",
+      "shape": [
+        160
+      ],
+      "offset": 2175424,
+      "nbytes": 320,
+      "scale_absmax": 0.172729
+    },
+    {
+      "name": "dec3_proj.weight",
+      "dtype": "fp16",
+      "shape": [
+        96,
+        256,
+        1,
+        1
+      ],
+      "offset": 2175744,
+      "nbytes": 49152,
+      "scale_absmax": 0.107727
+    },
+    {
+      "name": "dec3_proj.bias",
+      "dtype": "fp16",
+      "shape": [
+        96
+      ],
+      "offset": 2224896,
+      "nbytes": 192,
+      "scale_absmax": 0.08374
+    },
+    {
+      "name": "dec3_b.conv1.weight",
+      "dtype": "fp16",
+      "shape": [
+        96,
+        96,
+        3,
+        3
+      ],
+      "offset": 2225088,
+      "nbytes": 165888,
+      "scale_absmax": 0.089478
+    },
+    {
+      "name": "dec3_b.conv1.bias",
+      "dtype": "fp16",
+      "shape": [
+        96
+      ],
+      "offset": 2390976,
+      "nbytes": 192,
+      "scale_absmax": 0.057129
+    },
+    {
+      "name": "dec3_b.conv2.weight",
+      "dtype": "fp16",
+      "shape": [
+        96,
+        96,
+        3,
+        3
+      ],
+      "offset": 2391168,
+      "nbytes": 165888,
+      "scale_absmax": 0.087952
+    },
+    {
+      "name": "dec3_b.conv2.bias",
+      "dtype": "fp16",
+      "shape": [
+        96
+      ],
+      "offset": 2557056,
+      "nbytes": 192,
+      "scale_absmax": 0.066772
+    },
+    {
+      "name": "dec2_proj.weight",
+      "dtype": "fp16",
+      "shape": [
+        64,
+        160,
+        1,
+        1
+      ],
+      "offset": 2557248,
+      "nbytes": 20480,
+      "scale_absmax": 0.14978
+    },
+    {
+      "name": "dec2_proj.bias",
+      "dtype": "fp16",
+      "shape": [
+        64
+      ],
+      "offset": 2577728,
+      "nbytes": 128,
+      "scale_absmax": 0.098999
+    },
+    {
+      "name": "dec2_b.conv1.weight",
+      "dtype": "fp16",
+      "shape": [
+        64,
+        64,
+        3,
+        3
+      ],
+      "offset": 2577856,
+      "nbytes": 73728,
+      "scale_absmax": 0.108276
+    },
+    {
+      "name": "dec2_b.conv1.bias",
+      "dtype": "fp16",
+      "shape": [
+        64
+      ],
+      "offset": 2651584,
+      "nbytes": 128,
+      "scale_absmax": 0.074829
+    },
+    {
+      "name": "dec2_b.conv2.weight",
+      "dtype": "fp16",
+      "shape": [
+        64,
+        64,
+        3,
+        3
+      ],
+      "offset": 2651712,
+      "nbytes": 73728,
+      "scale_absmax": 0.089539
+    },
+    {
+      "name": "dec2_b.conv2.bias",
+      "dtype": "fp16",
+      "shape": [
+        64
+      ],
+      "offset": 2725440,
+      "nbytes": 128,
+      "scale_absmax": 0.076416
+    },
+    {
+      "name": "dec1_proj.weight",
+      "dtype": "fp16",
+      "shape": [
+        32,
+        96,
+        1,
+        1
+      ],
+      "offset": 2725568,
+      "nbytes": 6144,
+      "scale_absmax": 0.15979
+    },
+    {
+      "name": "dec1_proj.bias",
+      "dtype": "fp16",
+      "shape": [
+        32
+      ],
+      "offset": 2731712,
+      "nbytes": 64,
+      "scale_absmax": 0.111206
+    },
+    {
+      "name": "dec1_b.conv1.weight",
+      "dtype": "fp16",
+      "shape": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "offset": 2731776,
+      "nbytes": 18432,
+      "scale_absmax": 0.124634
+    },
+    {
+      "name": "dec1_b.conv1.bias",
+      "dtype": "fp16",
+      "shape": [
+        32
+      ],
+      "offset": 2750208,
+      "nbytes": 64,
+      "scale_absmax": 0.056885
+    },
+    {
+      "name": "dec1_b.conv2.weight",
+      "dtype": "fp16",
+      "shape": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "offset": 2750272,
+      "nbytes": 18432,
+      "scale_absmax": 0.108215
+    },
+    {
+      "name": "dec1_b.conv2.bias",
+      "dtype": "fp16",
+      "shape": [
+        32
+      ],
+      "offset": 2768704,
+      "nbytes": 64,
+      "scale_absmax": 0.088257
+    },
+    {
+      "name": "h_out.weight",
+      "dtype": "fp16",
+      "shape": [
+        16,
+        32,
+        1,
+        1
+      ],
+      "offset": 2768768,
+      "nbytes": 1024,
+      "scale_absmax": 0.21936
+    },
+    {
+      "name": "h_out.bias",
+      "dtype": "fp16",
+      "shape": [
+        16
+      ],
+      "offset": 2769792,
+      "nbytes": 32,
+      "scale_absmax": 0.177124
+    },
+    {
+      "name": "ps_proj.weight",
+      "dtype": "fp16",
+      "shape": [
+        32,
+        32,
+        1,
+        1
+      ],
+      "offset": 2769824,
+      "nbytes": 2048,
+      "scale_absmax": 0.195068
+    },
+    {
+      "name": "ps_proj.bias",
+      "dtype": "fp16",
+      "shape": [
+        32
+      ],
+      "offset": 2771872,
+      "nbytes": 64,
+      "scale_absmax": 0.165527
+    },
+    {
+      "name": "refiner.0.weight",
+      "dtype": "fp16",
+      "shape": [
+        24,
+        15,
+        3,
+        3
+      ],
+      "offset": 2771936,
+      "nbytes": 6480,
+      "scale_absmax": 0.485352
+    },
+    {
+      "name": "refiner.0.bias",
+      "dtype": "fp16",
+      "shape": [
+        24
+      ],
+      "offset": 2778416,
+      "nbytes": 48,
+      "scale_absmax": 0.124023
+    },
+    {
+      "name": "refiner.2.weight",
+      "dtype": "fp16",
+      "shape": [
+        24,
+        24,
+        3,
+        3
+      ],
+      "offset": 2778464,
+      "nbytes": 10368,
+      "scale_absmax": 0.196411
+    },
+    {
+      "name": "refiner.2.bias",
+      "dtype": "fp16",
+      "shape": [
+        24
+      ],
+      "offset": 2788832,
+      "nbytes": 48,
+      "scale_absmax": 0.098755
+    },
+    {
+      "name": "refiner.4.weight",
+      "dtype": "fp16",
+      "shape": [
+        3,
+        24,
+        1,
+        1
+      ],
+      "offset": 2788880,
+      "nbytes": 144,
+      "scale_absmax": 0.054657
+    },
+    {
+      "name": "refiner.4.bias",
+      "dtype": "fp16",
+      "shape": [
+        3
+      ],
+      "offset": 2789024,
+      "nbytes": 6,
+      "scale_absmax": 0.029266
+    }
+  ]
+}
